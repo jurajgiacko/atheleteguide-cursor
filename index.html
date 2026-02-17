@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enervit Athletes Guide | Spolupráca so športovcami</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E63B2E;
+            --primary-dark: #C32D22;
+            --dark: #1A1A2E;
+            --dark-light: #2D2D44;
+            --gray: #6B7280;
+            --gray-light: #F3F4F6;
+            --white: #FFFFFF;
+            --accent: #FF6B35;
+            --gradient: linear-gradient(135deg, #E63B2E 0%, #FF6B35 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: var(--white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(230, 59, 46, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 50%, #1A1A2E 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(230, 59, 46, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--white), transparent);
+            pointer-events: none;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(230, 59, 46, 0.15);
+            border: 1px solid rgba(230, 59, 46, 0.3);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge::before {
+            content: '🏆';
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+            max-width: 700px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(230, 59, 46, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(230, 59, 46, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+        }
+
+        /* Sections common */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Benefits */
+        .benefits {
+            background: var(--white);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefit-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .benefit-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(230, 59, 46, 0.1), rgba(255, 107, 53, 0.1));
+        }
+
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Expectations / How it works */
+        .expectations {
+            background: var(--gray-light);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .step {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .step:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--gradient);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .step-content h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--dark);
+        }
+
+        .step-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .steps-visual {
+            background: var(--dark);
+            border-radius: 24px;
+            padding: 3rem;
+            color: var(--white);
+            position: sticky;
+            top: 100px;
+        }
+
+        .steps-visual h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .steps-visual p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(230, 59, 46, 0.2);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Social section */
+        .social {
+            background: var(--white);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .social-card {
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+        }
+
+        .social-card:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+        }
+
+        .social-card .icon-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-card .platform-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .social-card .platform-icon.fb {
+            background: rgba(24, 119, 242, 0.1);
+        }
+
+        .social-card .platform-icon.ig {
+            background: linear-gradient(135deg, rgba(131, 58, 180, 0.1), rgba(253, 29, 29, 0.1));
+        }
+
+        .social-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .social-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .social-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .social-card ul li {
+            padding: 0.4rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .social-card ul li::before {
+            content: '→';
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1A1A2E 0%, #2D2D44 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 59, 46, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 550px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-section .btn-primary {
+            font-size: 1.1rem;
+            padding: 1.2rem 3rem;
+        }
+
+        .contact-info {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        .contact-item .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-visual {
+                position: static;
+                order: -1;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero .container {
+                padding: 7rem 1.5rem 4rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">ENERVIT <span>Athletes</span></a>
+            <ul class="nav-links">
+                <li><a href="#benefits">Benefity</a></li>
+                <li><a href="#expectations">Spolupráca</a></li>
+                <li><a href="#social">Sociálne siete</a></li>
+                <li><a href="#contact" class="nav-cta">Kontaktujte nás</a></li>
+            </ul>
+            <button class="mobile-menu" onclick="toggleMenu()" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-badge">Athletes Guide 2025</div>
+            <h1>Staňte sa súčasťou <span class="highlight">tímu Enervit</span></h1>
+            <p>Hľadáme ambicióznych športovcov pre spoluprácu postavenej na autenticite, výkone a vzájomnom raste. Pridajte sa k značke, ktorá poháňa šampiónov.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Mám záujem o spoluprácu</a>
+                <a href="#expectations" class="btn btn-outline">Zistiť viac</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Podporovaných športovcov</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">40+</div>
+                    <div class="stat-label">Rokov skúseností</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">CZ/SK</div>
+                    <div class="stat-label">Pokrytie trhu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Prečo Enervit</span>
+                <h2>Čo vám spolupráca prinesie</h2>
+                <p>Partnerstvo s Enervitom nie je len o logu - je to o podpore vášho výkonu na každom kroku.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🧪</div>
+                    <h3>Prémiová výživa</h3>
+                    <p>Prístup k celému portfóliu produktov Enervit - gély, tyčinky, izotonické nápoje a regeneračné produkty overené špičkovými športovcami.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">📢</div>
+                    <h3>Mediálna podpora</h3>
+                    <p>Propagácia na oficiálnych kanáloch Enervit, rozhovory na webe enervit.cz a zdieľanie vašich úspechov s tisíckami sledovateľov.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🤝</div>
+                    <h3>Profesionálne zázemie</h3>
+                    <p>Účasť na odborných seminároch, prístup k nutričným poradcom a profesionálne fotenie pre vaše PR potreby.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Osobný branding</h3>
+                    <p>Spolupráca na budovaní vášho osobného brandu - kvalitné vybavenie s logom, spoločný content a PR materiály.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🏅</div>
+                    <h3>Komunita šampiónov</h3>
+                    <p>Staňte sa súčasťou komunity elitných športovcov, zdieľajte skúsenosti a navzájom sa motivujte k lepším výkonom.</p>
+                </div>
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💰</div>
+                    <h3>Finančná podpora</h3>
+                    <p>Individuálne dohodnuté podmienky spolupráce vrátane finančnej podpory podľa rozsahu a úrovne partnerstva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expectations -->
+    <section class="expectations" id="expectations">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Ako to funguje</span>
+                <h2>Čo od spolupráce očakávame</h2>
+                <p>Spolupráca je obojstranná. Tu je prehľad, ako spoločne budujeme silný príbeh.</p>
+            </div>
+            <div class="steps">
+                <div class="steps-list">
+                    <div class="step fade-in">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Osobný web / blog</h3>
+                            <p>Umiestnenie loga Enervit s odkazom na enervit.cz a prirodzené zmienky o produktoch v článkoch - ako súčasť vášho výkonu a tipov pre ostatných.</p>
+                        </div>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Facebook &amp; Instagram</h3>
+                            <p>Pravidelné prirodzené fotky s produktmi Enervit, zdieľanie príspevkov a propojenie na profily @enervit_czsk (IG) a @sportujlepe (FB).</p>
+                        </div>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Vybavenie športovca</h3>
+                            <p>Prezentácia loga Enervit na oblečení a vybavení - dres, tričko, bunda, helma, kolo, loď. Účasť na stupňoch víťazov s bidonom Enervit.</p>
+                        </div>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>PR a médiá</h3>
+                            <p>Zasielanie fotiek zo závodov, cca 10 kvalitných fotiek s produktmi ročne a zmienky o Enervite v rozhovoroch s médiami.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="steps-visual fade-in">
+                    <h3>Kľúčové princípy spolupráce</h3>
+                    <p>Veríme v autentickú komunikáciu. Nechceme nič kŕčovité - len prirodzené zdieľanie toho, čo vám naozaj pomáha podávať najlepšie výkony.</p>
+                    <ul class="checklist">
+                        <li>Autentický a prirodzený obsah</li>
+                        <li>Pravidelná komunikácia počas sezóny</li>
+                        <li>Logo na vybavení a oblečení</li>
+                        <li>Fotografie z tréningov a závodov</li>
+                        <li>Zdieľanie príspevkov na sociálnych sieťach</li>
+                        <li>Účasť na eventoch a seminároch</li>
+                        <li>Šírenie dobrého mena značky</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Detail -->
+    <section class="social" id="social">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Sociálne siete</span>
+                <h2>Komunikácia online</h2>
+                <p>Sociálne siete sú kľúčovým nástrojom spolupráce. Tu je, ako na to.</p>
+            </div>
+            <div class="social-grid">
+                <div class="social-card fade-in">
+                    <div class="icon-row">
+                        <div class="platform-icon ig">📸</div>
+                        <h3>Instagram</h3>
+                    </div>
+                    <p>Prirodzené fotky z tréningov a závodov s produktmi Enervit.</p>
+                    <ul>
+                        <li>Tagujte profil <strong>@enervit_czsk</strong></li>
+                        <li>Fotky s bidonom, gélmi alebo tyčinkami</li>
+                        <li>Zátiší s výbavou na závod</li>
+                        <li>Zdieľanie stories z prípravy</li>
+                        <li>Reposty zaujímavých príspevkov Enervit</li>
+                    </ul>
+                </div>
+                <div class="social-card fade-in">
+                    <div class="icon-row">
+                        <div class="platform-icon fb">👍</div>
+                        <h3>Facebook</h3>
+                    </div>
+                    <p>Zdieľajte svoje úspechy a zapojte komunitu okolo seba.</p>
+                    <ul>
+                        <li>Tagujte profil <strong>@sportujlepe</strong></li>
+                        <li>Zdieľanie rozhovorov z webu Enervit.cz</li>
+                        <li>Reposty súťaží a noviniek</li>
+                        <li>Príspevky o seminároch a eventoch</li>
+                        <li>Autentické závodné reporty</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contact">
+        <div class="container fade-in">
+            <h2>Máte záujem o spoluprácu?</h2>
+            <p>Ozvite sa nám a spoločne nájdeme najlepšiu formu partnerstva pre váš šport a ciele.</p>
+            <a href="mailto:info@enervit.cz?subject=Záujem o spoluprácu - Athletes Guide" class="btn btn-primary">Napíšte nám e-mail</a>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon">🌐</div>
+                    <span>www.enervit.cz</span>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📧</div>
+                    <span>info@enervit.cz</span>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📱</div>
+                    <span>@enervit_czsk</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Enervit CZ/SK. Všetky práva vyhradené. | <a href="https://www.enervit.cz" target="_blank">enervit.cz</a></p>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const links = document.querySelector('.nav-links');
+            if (links.style.display === 'flex') {
+                links.style.display = 'none';
+            } else {
+                links.style.display = 'flex';
+                links.style.flexDirection = 'column';
+                links.style.position = 'absolute';
+                links.style.top = '100%';
+                links.style.left = '0';
+                links.style.right = '0';
+                links.style.background = 'white';
+                links.style.padding = '1.5rem';
+                links.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                links.style.borderRadius = '0 0 16px 16px';
+            }
+        }
+    </script>
+
+</body>
+</html>
